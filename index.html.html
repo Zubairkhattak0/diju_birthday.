@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Diju</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@600;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Romantic Soft Pink Gradient Background */
+        body { 
+            margin: 0; 
+            background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffb3cd); 
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            font-family: 'Poppins', sans-serif; 
+            height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            overflow: hidden; 
+            color: #4a3c31;
+        }
+        @keyframes gradientBG { 
+            0% { background-position: 0% 50%; } 
+            50% { background-position: 100% 50%; } 
+            100% { background-position: 0% 50%; } 
+        }
+
+        /* Floating Background Particles */
+        .particle { position: absolute; font-size: 1.8rem; pointer-events: none; z-index: 1; animation: floatUp 3s linear forwards; }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-140px) scale(0.4) rotate(45deg); opacity: 0; }
+        }
+
+        /* Smooth Glassmorphism Proposal Card Container */
+        .page { 
+            display: none; 
+            text-align: center; 
+            width: 90%; 
+            max-width: 480px; 
+            min-height: 530px;
+            background: rgba(255, 255, 255, 0.55); 
+            padding: 2.5rem; 
+            border-radius: 35px; 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.6); 
+            box-shadow: 0 20px 40px rgba(255, 107, 157, 0.15); 
+            position: relative; 
+            overflow: hidden;   
+            transition: all 0.5s ease;
+        }
+        
+        .active { 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: cardPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); 
+        }
+        @keyframes cardPopIn {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .emoji { font-size: 5rem; margin-bottom: 10px; }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: #d6336c; margin: 10px 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.05); }
+        h2 { font-size: 1.6rem; font-weight: 600; color: #ff6b9d; margin: 15px 0; padding: 0 10px; }
+        p { font-size: 1.1rem; line-height: 1.6; margin: 12px 0; color: #5c4d42; font-weight: 400; }
+        
+        /* Shairi Styling Rules */
+        .shairi-container {
+            margin: 15px 0;
+            padding: 10px 15px;
+            border-left: 3px solid #ff6b9d;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 4px 15px 15px 4px;
+        }
+        .shairi-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.65rem;
+            color: #b01a4e;
+            line-height: 1.4;
+            margin: 0;
+            font-weight: bold;
+        }
+        .shairi-translation {
+            font-size: 0.95rem;
+            color: #6b5545;
+            font-style: italic;
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+
+        /* Cute Rounded Flat UI Buttons */
+        button { 
+            background: #ff5263; 
+            color: white; 
+            border: none; 
+            padding: 14px 38px; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-size: 1.2rem; 
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(255, 82, 99, 0.25);
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s; 
+            z-index: 10;
+        }
+        
+        /* Dynamic Hover Scaling Effects */
+        button:hover { 
+            background: #ff6b7c; 
+            transform: scale(1.1); 
+            box-shadow: 0 8px 22px rgba(255, 82, 99, 0.4);
+        }
+        
+        /* Interactive Center Alignment Row */
+        .center-choice-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            min-height: 100px;
+            margin-top: 25px;
+            position: relative;
+        }
+
+        /* Playful Smooth Corner Spring Transitions */
+        #no-btn { 
+            position: relative;
+            background: #bdafa6;
+            box-shadow: 0 6px 18px rgba(189, 175, 166, 0.3);
+            transition: left 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+                        top 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+                        transform 0.2s ease; 
+        }
+        #no-btn:hover {
+            background: #c6b9b0;
+            box-shadow: 0 8px 22px rgba(189, 175, 166, 0.45);
+        }
+
+        /* ----------------------------------------------------
+           CSS RECREATION OF CAT IN BOX (Page 2)
+        ---------------------------------------------------- */
+        .hello-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 10px auto;
+        }
+        .hello-text {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 900;
+            color: #ff8400;
+            font-size: 2.2rem;
+            position: absolute;
+            top: 0;
+            left: 10px;
+            animation: helloBounce 0.6s infinite alternate ease-in-out;
+            text-shadow: 2px 2px 0px #fff;
+            transform: rotate(-12deg);
+            z-index: 10;
+        }
+        .cardboard-box {
+            position: absolute;
+            bottom: 5px;
+            left: 20px;
+            width: 160px;
+            height: 90px;
+            background: #fcd59e;
+            border: 4px solid #6b4423;
+            border-radius: 8px;
+            z-index: 5;
+        }
+        .flap-l, .flap-r {
+            position: absolute;
+            top: -24px;
+            width: 44px;
+            height: 22px;
+            background: #e8be84;
+            border: 4px solid #6b4423;
+            z-index: 6;
+        }
+        .flap-l { left: -4px; transform: rotate(-25deg); border-radius: 6px 0 0 4px; }
+        .flap-r { right: -4px; transform: rotate(25deg); border-radius: 0 6px 4px 0; }
+
+        .cat-head {
+            position: absolute;
+            bottom: 70px;
+            left: 30px;
+            width: 140px;
+            height: 110px;
+            background: #bdafa6;
+            border: 4px solid #4a3c31;
+            border-radius: 80px 80px 70px 70px;
+            z-index: 3;
+            animation: catBob 1.2s infinite alternate ease-in-out;
+        }
+        .ear-l, .ear-r {
+            position: absolute;
+            top: -12px;
+            width: 35px;
+            height: 35px;
+            background: #bdafa6;
+            border: 4px solid #4a3c31;
+            border-radius: 8px;
+        }
+        .ear-l { left: 4px; transform: rotate(-15deg); skewX(-10deg); }
+        .ear-r { right: 4px; transform: rotate(15deg); skewX(10deg); }
+        .ear-in { width: 15px; height: 15px; background: #fca4b7; margin: 8px auto; border-radius: 4px; }
+        .cat-eyes-l, .cat-eyes-r { position: absolute; top: 48px; width: 12px; height: 12px; background: #4a3c31; border-radius: 50%; }
+        .cat-eyes-l { left: 32px; } .cat-eyes-r { right: 32px; }
+        .cat-mouth { position: absolute; top: 54px; left: 58px; width: 16px; height: 14px; background: #e66070; border: 3.5px solid #4a3c31; border-radius: 0 0 10px 10px; }
+        .cat-blush-l, .cat-blush-r { position: absolute; top: 56px; width: 16px; height: 10px; background: #fca4b7; border-radius: 50%; opacity: 0.8; }
+        .cat-blush-l { left: 14px; } .cat-blush-r { right: 14px; }
+
+        .waving-paw {
+            position: absolute;
+            bottom: 72px;
+            left: 12px;
+            width: 34px;
+            height: 34px;
+            background: #bdafa6;
+            border: 4px solid #4a3c31;
+            border-radius: 50%;
+            z-index: 7;
+            transform-origin: bottom right;
+            animation: liveWave 0.5s infinite alternate ease-in-out;
+        }
+
+        /* ----------------------------------------------------
+           PURE CSS ROMANTIC CUDDLING CATS (Final Scene)
+        ---------------------------------------------------- */
+        .cuddle-scene {
+            position: relative;
+            width: 280px;
+            height: 160px;
+            margin: 20px auto;
+            background: rgba(255, 182, 193, 0.4);
+            border-radius: 35px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 25px rgba(230, 75, 115, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 10px;
+            animation: softGlow 2.5s infinite alternate ease-in-out;
+        }
+
+        .micro-heart {
+            position: absolute;
+            color: #ff4757;
+            font-size: 1.3rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            animation: microFloat 1.5s infinite ease-in-out alternate;
+        }
+
+        /* Male Cat (Soft Warm Brown/Taupe) */
+        .boy-cat {
+            position: relative;
+            width: 90px;
+            height: 110px;
+            background: #a1887f;
+            border-radius: 50px 50px 30px 30px;
+            transform: rotate(6deg) translateX(12px);
+            z-index: 2;
+            border: 3.5px solid #4e342e;
+        }
+        .boy-cat .b-ear-l, .boy-cat .b-ear-r {
+            position: absolute;
+            top: -10px;
+            width: 24px;
+            height: 24px;
+            background: #a1887f;
+            border: 3.5px solid #4e342e;
+            border-radius: 6px;
+        }
+        .boy-cat .b-ear-l { left: -3px; transform: rotate(-20deg); }
+        .boy-cat .b-ear-r { right: 12px; transform: rotate(10deg); }
+        
+        /* Female Cat (Sweet Cream White) */
+        .girl-cat {
+            position: relative;
+            width: 90px;
+            height: 110px;
+            background: #fff9f2;
+            border-radius: 50px 50px 30px 30px;
+            transform: rotate(-6deg) translateX(-12px);
+            z-index: 3;
+            border: 3.5px solid #5d4037;
+        }
+        .girl-cat .g-ear-l, .girl-cat .g-ear-r {
+            position: absolute;
+            top: -10px;
+            width: 24px;
+            height: 24px;
+            background: #fff9f2;
+            border: 3.5px solid #5d4037;
+            border-radius: 6px;
+        }
+        .girl-cat .g-ear-l { left: 14px; transform: rotate(-10deg); }
+        .girl-cat .g-ear-r { right: -3px; transform: rotate(20deg); }
+        
+        /* Small Pink Rose detail behind her ear */
+        .rose-accessory {
+            position: absolute;
+            top: -10px;
+            right: -6px;
+            width: 16px;
+            height: 16px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+
+        /* Shared Closed Blissful Loving Face Arcs */
+        .closed-eye-l, .closed-eye-r {
+            position: absolute;
+            top: 42px;
+            width: 14px;
+            height: 6px;
+            border-bottom: 4px solid #4e342e;
+            border-radius: 0 0 50% 50%;
+        }
+        .girl-cat .closed-eye-l, .girl-cat .closed-eye-r { border-bottom: 4px solid #5d4037; }
+        .closed-eye-l { left: 16px; }
+        .closed-eye-r { right: 16px; }
+
+        .cuddle-nose {
+            position: absolute;
+            top: 51px;
+            left: 38px;
+            width: 7px;
+            height: 5px;
+            background: #ff6b81;
+            border-radius: 50%;
+        }
+
+        .cuddle-blush {
+            position: absolute;
+            top: 50px;
+            width: 14px;
+            height: 8px;
+            background: #ffadb3;
+            border-radius: 50%;
+            opacity: 0.9;
+        }
+        .cblush-l { left: 8px; }
+        .cblush-r { right: 8px; }
+
+        /* Animation Keyframes Engine */
+        @keyframes helloBounce { 0% { transform: translateY(0) rotate(-12deg); } 100% { transform: translateY(-12px) rotate(-8deg); } }
+        @keyframes catBob { 0% { transform: translateY(0); } 100% { transform: translateY(6px); } }
+        @keyframes liveWave { 0% { transform: rotate(-25deg); } 100% { transform: rotate(20deg) translate(-5px, -10px); } }
+        @keyframes softGlow { 0% { box-shadow: 0 10px 25px rgba(230,75,115,0.15); } 100% { box-shadow: 0 10px 30px rgba(255,105,180,0.5); } }
+        @keyframes microFloat { 0% { transform: translateY(0) scale(0.9); opacity: 0.7; } 100% { transform: translateY(-15px) scale(1.2); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div id="decorations"></div>
+
+<div class="page active" id="p1">
+    <div class="emoji">🎂</div>
+    <h1>Happy Birthday, Diju!</h1>
+    <button onclick="next(2)">Open Gift</button>
+</div>
+
+<div class="page" id="p2">
+    <div class="hello-container">
+        <div class="hello-text">Hello</div>
+        <div class="waving-paw"></div>
+        <div class="cat-head">
+            <div class="ear-l"><div class="ear-in"></div></div>
+            <div class="ear-r"><div class="ear-in"></div></div>
+            <div class="cat-eyes-l"></div>
+            <div class="cat-eyes-r"></div>
+            <div class="cat-mouth"></div>
+            <div class="cat-blush-l"></div>
+            <div class="cat-blush-r"></div>
+        </div>
+        <div class="cardboard-box">
+            <div class="flap-l"></div>
+            <div class="flap-r"></div>
+        </div>
+    </div>
+    <h1 style="font-size: 2.2rem; margin-top:5px;">A little visitor came to say Hi!</h1>
+    <button onclick="next(3)">Next</button>
+</div>
+
+<div class="page" id="p3">
+    <div class="emoji">🙏</div>
+    <h1>My Prayer</h1>
+    <p>May your future be filled with immense happiness, health, and success. You truly deserve the world.</p>
+    <button onclick="next(4)">Next</button>
+</div>
+
+<div class="page" id="p4">
+    <div class="emoji">👁️‍🗨️</div>
+    <h1>Your Brown Eyes</h1>
+    
+    <div class="shairi-container">
+        <p class="shairi-text">
+            Yeh teri bhuri aankhein, jaise pighli hui shahad ka nasha,<br>
+            Ek baar jo dekh le, woh apna thikana bhool jaye... ❤️
+        </p>
+        <p class="shairi-translation">
+            (Your brown eyes hold the sweetness of melted honey; one look, and I completely lose my way in them.)
+        </p>
+    </div>
+
+    <p style="font-size: 1rem; margin-top: 10px;">They hold absolute magic, and they are the most beautiful part of my world.</p>
+    <button onclick="next(5)" style="margin-top: 10px;">Next</button>
+</div>
+
+<div class="page" id="p5">
+    <div class="emoji">💖</div>
+    <h1>My Promise</h1>
+    <p>I love you more than words can say. I want you forever.</p>
+    <button onclick="next(6)">Important Question...</button>
+</div>
+
+<div class="page" id="p6">
+    <h2 id="question">Will You Become Mine Forever? 💍</h2>
+    <div id="success-target"></div>
+    <div class="center-choice-box" id="interact-box">
+        <button id="yes-btn" onclick="accept()">Yes</button>
+        <button id="no-btn" onmouseenter="glideToCorner()" onclick="glideToCorner()">No</button>
+    </div>
+</div>
+
+<script>
+    // Star and Heart Ambient Particle System Loop
+    function createEffect() {
+        const d = document.getElementById('decorations');
+        const e = document.createElement('div');
+        e.innerHTML = Math.random() > 0.5 ? '❤️' : '✨';
+        e.className = 'particle';
+        e.style.left = Math.random() * 100 + 'vw';
+        e.style.top = Math.random() * 100 + 'vh';
+        d.appendChild(e);
+        setTimeout(() => e.remove(), 2500);
+    }
+    setInterval(createEffect, 400);
+
+    // Multi-page System Engine Router
+    function next(n) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('p' + n).classList.add('active');
+    }
+
+    let cornerIndex = -1;
+
+    // Strict Internal Corner Evasion Execution Loop
+    function glideToCorner() {
+        const noBtn = document.getElementById('no-btn');
+        const cardBox = document.getElementById('p6');
+        
+        noBtn.style.position = 'absolute';
+        noBtn.style.margin = '0';
+        noBtn.style.zIndex = '100';
+        
+        const padding = 20; 
+        const cardWidth = cardBox.clientWidth;
+        const cardHeight = cardBox.clientHeight;
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+        
+        const cornerMatrix = [
+            { top: padding + 'px', left: padding + 'px' },                                 
+            { top: padding + 'px', left: (cardWidth - btnWidth - padding) + 'px' },         
+            { top: (cardHeight - btnHeight - padding) + 'px', left: (cardWidth - btnWidth - padding) + 'px' }, 
+            { top: (cardHeight - btnHeight - padding) + 'px', left: padding + 'px' }        
+        ];
+        
+        cornerIndex = (cornerIndex + 1) % 4;
+        
+        noBtn.style.top = cornerMatrix[cornerIndex].top;
+        noBtn.style.left = cornerMatrix[cornerIndex].left;
+    }
+
+    // Process Accepted Proposal Routines
+    function accept() {
+        const heading = document.getElementById('question');
+        const actionBox = document.getElementById('interact-box');
+        const targetVisual = document.getElementById('success-target');
+
+        heading.innerHTML = "I knew you would say Yes ";
+        heading.style.fontFamily = "'Dancing Script', cursive";
+        heading.style.fontSize = "2.6rem";
+        
+        targetVisual.innerHTML = `
+            <div class="cuddle-scene">
+                <div class="micro-heart" style="top:20px; left:45px; animation-delay: 0s;">❤️</div>
+                <div class="micro-heart" style="top:35px; right:50px; animation-delay: 0.3s;">✨</div>
+                <div class="micro-heart" style="top:15px; right:115px; font-size:1.5rem; animation-delay: 0.1s;">❤️</div>
+                
+                <div class="boy-cat">
+                    <div class="b-ear-l"></div>
+                    <div class="b-ear-r"></div>
+                    <div class="closed-eye-l"></div>
+                    <div class="closed-eye-r"></div>
+                    <div class="cuddle-nose"></div>
+                    <div class="cuddle-blush cblush-l"></div>
+                </div>
+
+                <div class="girl-cat">
+                    <div class="g-ear-l"></div>
+                    <div class="g-ear-r"><div class="rose-accessory"></div></div>
+                    <div class="closed-eye-l"></div>
+                    <div class="closed-eye-r"></div>
+                    <div class="cuddle-nose"></div>
+                    <div class="cuddle-blush cblush-r"></div>
+                </div>
+            </div>
+            <p style="font-family:'Dancing Script', cursive; font-size: 2.2rem; color: #ff5263; margin: 5px 0 0 0;">A forever love story</p>
+        `;
+
+        actionBox.style.position = 'static';
+        actionBox.style.minHeight = 'auto';
+        actionBox.innerHTML = '<button onclick="location.reload()" style="background:#ff6b9d; margin-top:10px;">Start our relationship </button>';
+    }
+</script>
+</body>
+</html>
